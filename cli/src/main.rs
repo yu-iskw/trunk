@@ -4,6 +4,7 @@ mod control_file;
 mod manifest;
 mod retry;
 mod semver;
+mod version_detector;
 mod sync_utils;
 mod trunk_toml;
 mod tui;
@@ -82,6 +83,12 @@ fn main() -> ExitCode {
 
     match rt.block_on(async {
         let cli = Cli::parse();
+        // Detect runtime versions from common version files. This helps ensure
+        // linters use the same versions specified by the project when the
+        // feature becomes fully integrated.
+        let _detected = version_detector::detect_runtime_versions(
+            &std::env::current_dir().unwrap(),
+        );
         let result = cli.command.execute(tm.task()).await;
         tm.wait().await;
         result
