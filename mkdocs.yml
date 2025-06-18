@@ -15,6 +15,7 @@ theme:
 nav:
   - Trunk: 'index.md'
   - CLI: 'cli/cli.md'
+  - Linter Version Detection: 'cli/version_detection.md'
   - Commands:
     - Build: 'cli/cli_cmnds_build.md'
   - Registry: 'registry/registry.md'
