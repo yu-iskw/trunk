@@ -63,7 +63,7 @@ mockcmd = { version = "0.0.1" }
 
 [dev-dependencies]
 assert_cmd = "2.0.8"
-git2 = "0.17.0"
+git2 = "0.20.4"
 predicates = "2.1.5"
 tempfile = "3"
 mockcmd = { version = "0.0.1", features = ["test"] }
